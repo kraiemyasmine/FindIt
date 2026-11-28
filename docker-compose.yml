@@ -1,0 +1,19 @@
+services:
+  server:
+    build: ./server
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+    volumes:
+      - findit-data:/data
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  findit-data:
