@@ -4,14 +4,14 @@
 
 ## 1. Préparation
 ```bash
-cd server && npm install && npm run seed -- --reset && npm run dev     # terminal 1
-cd client && npm install && npm run dev                                # terminal 2
+cd backend && npm install && npm run seed -- --reset && npm run dev     # terminal 1
+cd frontend && npm install && npm run dev                                # terminal 2
 ```
 Comptes de démo : `amine@demo.tn`, `sarra@demo.tn`, `youssef@demo.tn` — mot de passe `demo1234`.
 
 ## 2. Tests automatiques de l'API
 ```bash
-cd server && npm test
+cd backend && npm test
 ```
 Doit afficher **0 fail**. Ces tests couvrent l'authentification, les annonces (droits de l'auteur, photo, recherche, filtres, statistiques) et la messagerie.
 

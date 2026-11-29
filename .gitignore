@@ -1,7 +1,7 @@
 node_modules
 dist
 .env
-server/data
+backend/data
 smoke-results.txt
 reports
 .DS_Store

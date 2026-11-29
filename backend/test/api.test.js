@@ -1,5 +1,5 @@
 // Tests d'intégration de l'API : lance le vrai serveur sur une base temporaire.
-// Utilisation : cd server && npm test
+// Utilisation : cd backend && npm test
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
