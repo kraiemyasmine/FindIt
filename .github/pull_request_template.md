@@ -5,8 +5,8 @@
 <!-- Étapes précises pour le relecteur -->
 
 ## Checklist
-- [ ] `npm run dev` fonctionne (server et client)
-- [ ] `cd server && npm test` passe
+- [ ] `npm run dev` fonctionne (backend et frontend)
+- [ ] `cd backend && npm test` passe
 - [ ] Routes protégées par `requireAuth` et droits vérifiés côté serveur
 - [ ] Testé sur petit écran et sans être connecté
 - [ ] Scénarios ajoutés à `docs/TESTING.md`

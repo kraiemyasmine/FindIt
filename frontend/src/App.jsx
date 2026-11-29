@@ -6,6 +6,7 @@ import MyAnnouncements from './pages/MyAnnouncements.jsx';
 import PublishPage from './pages/PublishPage.jsx';
 import Messages from './pages/Messages.jsx';
 import Profile from './pages/Profile.jsx';
+import AuthPage from './pages/AuthPage.jsx';
 import Conversation from './pages/Conversation.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -13,6 +14,7 @@ import NotFound from './pages/NotFound.jsx';
 export default function App() {
   return (
     <Routes>
+      <Route path="/connexion" element={<AuthPage />} />
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/annonces/:id" element={<AnnouncementDetail />} />

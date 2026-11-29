@@ -3,9 +3,9 @@
 Application web de gestion des objets perdus et trouvés sur le campus.
 
 ## Stack
-- **Frontend** : React 18 + Vite (`client/`)
-- **Backend** : Node.js + Express (`server/`), API REST
-- **Base de données** : SQLite (fichier `server/data/findit.db`, créé automatiquement)
+- **Frontend** : React 18 + Vite (`frontend/`)
+- **Backend** : Node.js + Express (`backend/`), API REST
+- **Base de données** : SQLite (fichier `backend/data/findit.db`, créé automatiquement)
 - **Auth** : JWT + mots de passe hashés (bcrypt)
 - **DevOps** : Docker, Docker Compose, Jenkins
 
@@ -14,12 +14,12 @@ Il faut deux terminaux.
 
 ```bash
 # Terminal 1 : backend (http://localhost:5000)
-cd server
+cd backend
 npm install
 npm run dev
 
 # Terminal 2 : frontend (http://localhost:5173)
-cd client
+cd frontend
 npm install
 npm run dev
 ```
@@ -33,7 +33,7 @@ Ouvre http://localhost:8080.
 
 ## Données de démonstration et tests
 ```bash
-cd server
+cd backend
 npm run seed            # crée 3 comptes (@demo.tn, mot de passe demo1234), 8 annonces, 1 conversation
 npm run seed -- --reset # supprime puis recrée les données de démonstration
 npm test                # tests automatiques de l'API (base temporaire)
@@ -64,18 +64,24 @@ Plan de test manuel : `docs/TESTING.md` · Script de démo : `docs/DEMO.md` · T
 ## Structure
 ```
 FindIt/
-├── client/            # React
+├── frontend/             # React
 │   └── src/
-│       ├── components/   # Navbar, Hero, Stats, Filters, AnnouncementCard, AnnouncementForm, AuthModal
+│       ├── pages/        # HomePage, AuthPage, AnnouncementDetail, MyAnnouncements,
+│       │                 # PublishPage, Messages, Conversation, Profile, NotFound
+│       ├── components/   # Layout, Navbar, Hero, Stats, Filters, AnnouncementCard,
+│       │                 # AnnouncementForm, ContactBox, LoginRequired
 │       ├── context/      # AuthContext (utilisateur connecté)
 │       ├── api.js        # appels au backend
-│       └── App.jsx       # page principale
-├── server/            # Express
-│   └── src/
-│       ├── routes/       # auth.js, announcements.js
-│       ├── middleware/   # auth.js (JWT)
-│       ├── db.js         # SQLite + tables
-│       └── validation.js
+│       └── App.jsx       # déclaration des routes
+├── backend/              # Express
+│   ├── src/
+│   │   ├── routes/       # auth.js, announcements.js, messages.js
+│   │   ├── middleware/   # auth.js (JWT)
+│   │   ├── db.js         # SQLite + tables
+│   │   ├── seed.js       # données de démonstration
+│   │   └── validation.js
+│   └── test/             # tests automatiques de l'API
+├── docs/                 # TESTING.md, DEMO.md
 ├── tests/smoke-test.sh
 ├── docker-compose.yml
 └── Jenkinsfile

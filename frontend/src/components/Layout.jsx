@@ -1,23 +1,22 @@
-import { useEffect, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
-import AuthModal from './AuthModal.jsx';
 
-// Structure commune à toutes les pages : barre du haut, contenu, pied de page.
+// Structure commune aux pages du site : barre du haut, contenu, pied de page.
 export default function Layout() {
-  const [authOpen, setAuthOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   // Remonte en haut de page à chaque changement de page.
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
-  const openAuth = () => setAuthOpen(true);
+  // Envoie vers la page de connexion en mémorisant la page actuelle pour y revenir ensuite.
+  const openAuth = () => navigate('/connexion', { state: { from: pathname } });
 
   return (
     <>
       <Navbar onLoginClick={openAuth} />
       <main id="accueil">
-        {/* Les pages récupèrent openAuth avec useOutletContext() */}
         <Outlet context={{ openAuth }} />
       </main>
       <footer>
@@ -25,7 +24,6 @@ export default function Layout() {
         <p>Une communauté plus solidaire, un objet à la fois.</p>
         <span className="footer-note">Projet pédagogique · Version 2.1</span>
       </footer>
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </>
   );
 }
