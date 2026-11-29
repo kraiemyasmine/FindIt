@@ -85,6 +85,7 @@ a.user-chip:hover{color:var(--purple)}
 }
 .nav-profile{display:none!important}
 @media (max-width:760px){.nav-profile{display:inline-flex!important}}
+
 /* ---- Page connexion / inscription ---- */
 .auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
 .auth-aside{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}

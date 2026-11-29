@@ -1,8 +1,8 @@
 # Script de démonstration (≈ 8 minutes)
 
 ## Avant de commencer (10 minutes avant)
-1. `cd server && npm run seed -- --reset` puis `npm run dev`
-2. `cd client && npm run dev`
+1. `cd backend && npm run seed -- --reset` puis `npm run dev`
+2. `cd frontend && npm run dev`
 3. Deux navigateurs (ou un onglet privé) : l'un connecté en **Amine**, l'autre en **Sarra** (`@demo.tn`, mot de passe `demo1234`).
 4. Zoom navigateur à 110 %, notifications désactivées, onglets inutiles fermés.
 5. Avoir une photo d'objet prête sur le bureau.
